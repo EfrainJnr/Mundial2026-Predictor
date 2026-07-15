@@ -1,0 +1,76 @@
+/*
+========================================================
+
+Mundial2026 Predictor
+Versión: 0.1.0
+
+Archivo:
+variables.css
+
+========================================================
+*/
+
+:root{
+
+    /*==============================
+            COLORES
+    ==============================*/
+
+    --primary:#2563eb;
+    --primary-hover:#3b82f6;
+
+    --secondary:#0f172a;
+
+    --background:#0b1120;
+
+    --surface:#131c31;
+
+    --surface-light:#1b2742;
+
+    --border:#24314f;
+
+    --text:#ffffff;
+
+    --text-secondary:#9ca3af;
+
+    --success:#22c55e;
+
+    --warning:#f59e0b;
+
+    --danger:#ef4444;
+
+    --shadow:rgba(0,0,0,.35);
+
+    /*==============================
+            ESPACIADOS
+    ==============================*/
+
+    --radius:18px;
+
+    --radius-small:10px;
+
+    --padding:20px;
+
+    --transition:.25s ease;
+
+    --sidebar-width:260px;
+
+    --header-height:80px;
+
+    /*==============================
+            TIPOGRAFÍA
+    ==============================*/
+
+    --font:'Inter',sans-serif;
+
+    --title:32px;
+
+    --subtitle:22px;
+
+    --text-lg:18px;
+
+    --text-md:16px;
+
+    --text-sm:14px;
+
+}

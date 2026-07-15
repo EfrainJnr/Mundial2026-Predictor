@@ -1,0 +1,705 @@
+/*
+========================================================
+
+Mundial2026 Predictor
+Versión: 0.1.0
+
+Archivo:
+style.css
+
+========================================================
+*/
+
+
+/*======================================================
+RESET
+======================================================*/
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+
+    scroll-behavior:smooth;
+
+}
+
+body{
+
+    background:var(--background);
+
+    color:var(--text);
+
+    font-family:var(--font);
+
+    overflow:hidden;
+
+}
+
+
+/*======================================================
+APP LAYOUT
+======================================================*/
+
+.app-layout{
+
+    display:grid;
+
+    grid-template-columns:var(--sidebar-width) 1fr;
+
+    grid-template-rows:100vh;
+
+}
+
+
+/*======================================================
+SIDEBAR
+======================================================*/
+
+#sidebar{
+
+    background:var(--secondary);
+
+    border-right:1px solid var(--border);
+
+    display:flex;
+
+    flex-direction:column;
+
+    padding:24px;
+
+    animation:slideLeft .45s;
+
+}
+
+
+.sidebar-logo{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:15px;
+
+    margin-bottom:45px;
+
+}
+
+
+.logo-icon{
+
+    width:58px;
+
+    height:58px;
+
+    border-radius:16px;
+
+    background:linear-gradient(135deg,#2563eb,#3b82f6);
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    font-size:28px;
+
+    box-shadow:0 10px 30px rgba(37,99,235,.25);
+
+}
+
+
+.logo-text h1{
+
+    font-size:22px;
+
+    font-weight:700;
+
+}
+
+
+.logo-text span{
+
+    color:var(--text-secondary);
+
+    font-size:14px;
+
+}
+
+
+.sidebar-menu{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:12px;
+
+}
+
+
+.menu-item{
+
+    background:none;
+
+    border:none;
+
+    color:var(--text-secondary);
+
+    border-radius:14px;
+
+    cursor:pointer;
+
+    padding:14px 18px;
+
+    display:flex;
+
+    align-items:center;
+
+    gap:14px;
+
+    transition:var(--transition);
+
+    font-size:15px;
+
+}
+
+
+.menu-item:hover{
+
+    background:var(--surface-light);
+
+    color:white;
+
+}
+
+
+.menu-item.active{
+
+    background:var(--primary);
+
+    color:white;
+
+}
+
+
+/*======================================================
+MAIN
+======================================================*/
+
+#main{
+
+    display:flex;
+
+    flex-direction:column;
+
+    overflow:auto;
+
+}
+
+
+/*======================================================
+HEADER
+======================================================*/
+
+#header{
+
+    height:var(--header-height);
+
+    border-bottom:1px solid var(--border);
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    padding:0 40px;
+
+    background:#111827;
+
+}
+
+
+#header h2{
+
+    font-size:28px;
+
+}
+
+
+#header p{
+
+    color:var(--text-secondary);
+
+    margin-top:4px;
+
+}
+
+
+.header-actions{
+
+    display:flex;
+
+    gap:15px;
+
+}
+
+
+.header-actions button{
+
+    background:var(--primary);
+
+    color:white;
+
+    border:none;
+
+    border-radius:12px;
+
+    cursor:pointer;
+
+    padding:12px 22px;
+
+    transition:var(--transition);
+
+    font-weight:600;
+
+}
+
+
+.header-actions button:hover{
+
+    background:var(--primary-hover);
+
+}
+
+
+/*======================================================
+DASHBOARD
+======================================================*/
+
+#dashboard{
+
+    padding:40px;
+
+    animation:fadeIn .5s;
+
+}
+
+
+.welcome-card{
+
+    background:linear-gradient(135deg,#2563eb,#1d4ed8);
+
+    padding:40px;
+
+    border-radius:22px;
+
+    margin-bottom:35px;
+
+    box-shadow:0 15px 45px rgba(0,0,0,.25);
+
+}
+
+
+.welcome-card h2{
+
+    font-size:34px;
+
+    margin-bottom:12px;
+
+}
+
+
+.welcome-card p{
+
+    color:#dbeafe;
+
+    line-height:1.6;
+
+}
+
+
+.dashboard-grid{
+
+    display:grid;
+
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+
+    gap:24px;
+
+}
+
+.dashboard-card{
+
+    background:var(--surface);
+
+    border:1px solid var(--border);
+
+    border-radius:20px;
+
+    padding:28px;
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:18px;
+
+    transition:var(--transition);
+
+    animation:scale .35s;
+
+    cursor:default;
+
+}
+
+.dashboard-card:hover{
+
+    transform:translateY(-6px);
+
+    border-color:var(--primary);
+
+    box-shadow:0 15px 35px rgba(37,99,235,.15);
+
+}
+
+.dashboard-card h3{
+
+    color:var(--text-secondary);
+
+    font-size:16px;
+
+    font-weight:500;
+
+}
+
+.dashboard-card span{
+
+    font-size:42px;
+
+    font-weight:700;
+
+}
+
+
+/*======================================================
+TOAST
+======================================================*/
+
+#toastContainer{
+
+    position:fixed;
+
+    right:25px;
+
+    bottom:25px;
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:15px;
+
+    z-index:9999;
+
+}
+
+.toast{
+
+    background:var(--surface);
+
+    border-left:5px solid var(--primary);
+
+    padding:18px 24px;
+
+    border-radius:14px;
+
+    box-shadow:0 10px 30px rgba(0,0,0,.35);
+
+    animation:fadeIn .3s;
+
+}
+
+
+/*======================================================
+SCROLL
+======================================================*/
+
+::-webkit-scrollbar{
+
+    width:10px;
+
+}
+
+::-webkit-scrollbar-track{
+
+    background:#101827;
+
+}
+
+::-webkit-scrollbar-thumb{
+
+    background:#2d3b5d;
+
+    border-radius:10px;
+
+}
+
+::-webkit-scrollbar-thumb:hover{
+
+    background:#3b82f6;
+
+}
+
+
+/*======================================================
+RESPONSIVE
+======================================================*/
+
+@media(max-width:1100px){
+
+    .app-layout{
+
+        grid-template-columns:90px 1fr;
+
+    }
+
+    .logo-text{
+
+        display:none;
+
+    }
+
+    .menu-item{
+
+        justify-content:center;
+
+    }
+
+    .menu-item span:last-child{
+
+        display:none;
+
+    }
+
+}
+
+@media(max-width:768px){
+
+    .app-layout{
+
+        grid-template-columns:1fr;
+
+    }
+
+    #sidebar{
+
+        display:none;
+
+    }
+
+    #header{
+
+        padding:20px;
+
+        height:auto;
+
+        flex-direction:column;
+
+        align-items:flex-start;
+
+        gap:20px;
+
+    }
+
+    #dashboard{
+
+        padding:20px;
+
+    }
+
+}
+
+.page{
+
+    animation:fadeIn .25s;
+
+    padding:40px;
+
+}
+
+.page h1{
+
+    font-size:34px;
+
+    margin-bottom:15px;
+
+}
+
+#newPlayerBtn{
+
+    background:var(--primary);
+
+    color:white;
+
+    border:none;
+
+    padding:14px 24px;
+
+    border-radius:12px;
+
+    cursor:pointer;
+
+    font-weight:600;
+
+    transition:.25s;
+
+}
+
+#newPlayerBtn:hover{
+
+    background:var(--primary-hover);
+
+}
+
+.player-card{
+
+    background:var(--surface);
+
+    border:1px solid var(--border);
+
+    border-radius:16px;
+
+    padding:22px;
+
+    margin-bottom:18px;
+
+    transition:.25s;
+
+}
+
+.player-card:hover{
+
+    border-color:var(--primary);
+
+}
+
+/*======================================================
+MODAL
+======================================================*/
+
+#modalContainer{
+
+    position:fixed;
+
+    inset:0;
+
+    display:none;
+
+    justify-content:center;
+
+    align-items:center;
+
+    background:rgba(0,0,0,.55);
+
+    backdrop-filter:blur(6px);
+
+    z-index:999;
+
+}
+
+#modalContainer.show{
+
+    display:flex;
+
+}
+
+.modal{
+
+    width:430px;
+
+    background:var(--surface);
+
+    border:1px solid var(--border);
+
+    border-radius:22px;
+
+    padding:30px;
+
+    animation:scale .25s;
+
+}
+
+.modal h2{
+
+    margin-bottom:25px;
+
+}
+
+.modal input{
+
+    width:100%;
+
+    padding:15px;
+
+    border-radius:12px;
+
+    border:1px solid var(--border);
+
+    background:#0f172a;
+
+    color:white;
+
+    font-size:16px;
+
+    outline:none;
+
+    margin-bottom:25px;
+
+}
+
+.modal-buttons{
+
+    display:flex;
+
+    justify-content:flex-end;
+
+    gap:12px;
+
+}
+
+.btn-primary{
+
+    background:var(--primary);
+
+    color:white;
+
+    border:none;
+
+    padding:12px 22px;
+
+    border-radius:12px;
+
+    cursor:pointer;
+
+}
+
+.btn-secondary{
+
+    background:#374151;
+
+    color:white;
+
+    border:none;
+
+    padding:12px 22px;
+
+    border-radius:12px;
+
+    cursor:pointer;
+
+}
