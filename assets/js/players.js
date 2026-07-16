@@ -1,9 +1,7 @@
 const Players = {
 
     getAll() {
-
         return Storage.getPlayers();
-
     },
 
     create(name) {
@@ -12,7 +10,7 @@ const Players = {
 
             id: crypto.randomUUID(),
 
-            name: name,
+            name,
 
             score: 0,
 
@@ -40,17 +38,9 @@ function PlayersView(){
 
 <div>
 
-<h1>
+<h1>Jugadores</h1>
 
-Jugadores
-
-</h1>
-
-<p>
-
-Administra todos los participantes.
-
-</p>
+<p>Administra todos los participantes.</p>
 
 </div>
 
@@ -77,13 +67,25 @@ players.map(player=>`
 
 <div class="player-card">
 
+<div>
+
 <h3>${player.name}</h3>
 
-<p>
+<p>${player.score} puntos</p>
 
-${player.score} puntos
+</div>
 
-</p>
+<div style="display:flex;gap:10px;">
+
+<button
+class="prediction-btn"
+data-player="${player.id}">
+
+Pronóstico
+
+</button>
+
+</div>
 
 </div>
 
@@ -99,83 +101,18 @@ ${player.score} puntos
 
 }
 
-function openPlayerModal(){
+document.addEventListener("click",(e)=>{
 
-const modal=document.getElementById("modalContainer");
+    if(e.target.classList.contains("prediction-btn")){
 
-modal.classList.add("show");
+        const id=e.target.dataset.player;
 
-modal.innerHTML=`
+        localStorage.setItem("current_player",id);
 
-<div class="modal">
+        App.currentView="predictions";
 
-<h2>
+        App.render();
 
-Nuevo jugador
+    }
 
-</h2>
-
-<input
-id="playerName"
-type="text"
-placeholder="Nombre del jugador">
-
-<div class="modal-buttons">
-
-<button
-class="btn-secondary"
-onclick="closePlayerModal()">
-
-Cancelar
-
-</button>
-
-<button
-class="btn-primary"
-onclick="savePlayer()">
-
-Guardar
-
-</button>
-
-</div>
-
-</div>
-
-`;
-
-document.getElementById("playerName").focus();
-
-}
-
-function closePlayerModal(){
-
-document
-.getElementById("modalContainer")
-.classList.remove("show");
-
-}
-
-function savePlayer(){
-
-const input=document.getElementById("playerName");
-
-const name=input.value.trim();
-
-if(name===""){
-
-input.focus();
-
-return;
-
-}
-
-Players.create(name);
-
-closePlayerModal();
-
-Notifications.show("Jugador agregado.");
-
-App.render();
-
-}
+});
